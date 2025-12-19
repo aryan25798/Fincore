@@ -1,0 +1,319 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;700&family=Manrope:wght@300;400;600;800&display=swap');
+
+:root {
+  /* --- LUXURY PALETTE --- */
+  --bg-deep: #020202; /* True Black */
+  --bg-panel: #0a0a0a;
+  
+  /* Metallic Gold Gradient (Not Yellow) */
+  --gold-primary: #d4af37;
+  --gold-gradient: linear-gradient(135deg, #ae8625 0%, #f7ef8a 50%, #d4af37 100%);
+  --gold-text-shine: linear-gradient(to right, #bf953f, #fcf6ba, #bf953f, #fcf6ba);
+  
+  --glass-border: rgba(212, 175, 55, 0.25);
+  --text-main: #ffffff;
+  --text-muted: #888888;
+}
+
+body {
+  margin: 0;
+  font-family: 'Manrope', sans-serif;
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  overflow-x: hidden;
+  
+  /* Premium Mesh Background */
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.1), transparent 60%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 60px 60px, 60px 60px;
+  min-height: 100vh;
+}
+
+/* --- SCROLLBAR --- */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold-primary); }
+
+/* --- NAVBAR (FIXED NO OVERLAP) --- */
+.navbar {
+  background: rgba(0, 0, 0, 0.85); /* Darker for readability */
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 10px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+  /* POSITIONING */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px; /* Fixed Height */
+  z-index: 100; /* Lower than modal */
+  box-sizing: border-box;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.8);
+  
+  /* ANIMATION */
+  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Navbar hide/show classes */
+.nav-hide { transform: translateY(-100%); }
+.nav-show { transform: translateY(0); }
+
+.logo-container { 
+  display: flex; 
+  align-items: center; 
+  gap: 15px; 
+  height: 100%;
+}
+
+.logo-img { 
+  height: 55px; /* Bigger Logo */
+  width: auto; 
+  object-fit: contain; /* Prevents cutting */
+  filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.3));
+}
+
+.nav-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  background: var(--gold-text-shine);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+.btn-logout {
+  background: transparent;
+  border: 1px solid var(--gold-primary);
+  color: var(--gold-primary);
+  padding: 8px 24px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn-logout:hover {
+  background: var(--gold-primary);
+  color: #000;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+}
+
+/* --- GLOBAL SPACING FIX --- */
+.p-4 { 
+  max-width: 1200px; 
+  margin: 0 auto; 
+  padding: 2rem; 
+  /* CRITICAL: Pushes content down so navbar doesn't hide it */
+  padding-top: 120px; 
+}
+
+/* --- CENTERED AUTH SCREEN --- */
+.center-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding-top: 80px; /* Accounts for Navbar */
+  box-sizing: border-box;
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 400px;
+  background: linear-gradient(180deg, #0f0f0f 0%, #050505 100%);
+  padding: 3rem;
+  border: 1px solid var(--glass-border);
+  position: relative;
+  text-align: center;
+  box-shadow: 0 0 60px rgba(0,0,0,0.8);
+}
+
+/* Elegant Gold Frame Corners */
+.auth-container::before {
+  content: ''; position: absolute; top: -1px; left: -1px; width: 30px; height: 30px;
+  border-top: 2px solid var(--gold-primary); border-left: 2px solid var(--gold-primary);
+}
+.auth-container::after {
+  content: ''; position: absolute; bottom: -1px; right: -1px; width: 30px; height: 30px;
+  border-bottom: 2px solid var(--gold-primary); border-right: 2px solid var(--gold-primary);
+}
+
+/* --- INPUTS & BUTTONS --- */
+input {
+  width: 100%;
+  padding: 16px;
+  margin: 10px 0;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid #333;
+  color: #fff;
+  font-family: 'Manrope', sans-serif;
+  letter-spacing: 1px;
+  transition: 0.3s;
+  box-sizing: border-box;
+}
+input:focus {
+  outline: none;
+  border-color: var(--gold-primary);
+  background: rgba(212, 175, 55, 0.05);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.1);
+}
+
+.btn-primary {
+  background: var(--gold-gradient);
+  color: #000;
+  border: none;
+  padding: 16px;
+  font-weight: 800;
+  font-family: 'Cinzel', serif;
+  letter-spacing: 2px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 20px;
+  transition: 0.3s;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid #333;
+  color: #666;
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+.btn-secondary:hover {
+  border-color: var(--gold-primary);
+  color: var(--gold-primary);
+}
+
+/* --- DASHBOARD GRID & CARDS --- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+  padding-bottom: 50px;
+}
+
+.card {
+  background: rgba(15, 15, 15, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 2rem;
+  position: relative;
+  transition: all 0.3s ease;
+  z-index: 1;
+}
+.card:hover {
+  border-color: var(--gold-primary);
+  background: rgba(20, 20, 20, 0.8);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  z-index: 10;
+}
+
+/* --- MODAL (MISSING STYLES RESTORED) --- */
+.detail-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(10px);
+  /* CRITICAL: High Z-Index to show above navbar */
+  z-index: 99999; 
+  display: flex; justify-content: center; align-items: center;
+}
+
+.detail-container {
+  width: 100%; max-width: 800px; max-height: 90vh;
+  background: #050505; border: 1px solid var(--gold-primary);
+  padding: 2.5rem; overflow-y: auto;
+  box-shadow: 0 0 60px rgba(212, 175, 55, 0.2); border-radius: 4px;
+}
+
+.loader { border: 2px solid #333; border-top: 2px solid var(--gold-primary); border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 50px auto; }
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+  .navbar { padding: 10px 20px; height: 70px; }
+  .logo-img { height: 40px; }
+  .nav-title { font-size: 1.2rem; }
+  
+  .p-4 { padding-top: 100px; padding-left: 1rem; padding-right: 1rem; }
+  .center-screen { padding-top: 60px; }
+  
+  .auth-container { width: 90%; padding: 2rem; }
+  .grid { grid-template-columns: 1fr; }
+  .detail-container { height: 100%; width: 100%; border: none; }
+}
+
+/* --- PRO MARKET DRAWER (Slide-Over) --- */
+.drawer-backdrop {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.7); /* Dim the background */
+  backdrop-filter: blur(4px); /* Pro Blur Effect */
+  z-index: 9999;
+}
+
+.product-drawer {
+  position: fixed; top: 0; right: 0;
+  width: 100%; max-width: 480px; /* Standard Side Panel Width */
+  height: 100%;
+  background: #0a0a0a;
+  border-left: 1px solid var(--gold-border);
+  box-shadow: -20px 0 50px rgba(0,0,0,0.8);
+  display: flex; flex-direction: column;
+  z-index: 10000; /* Highest Priority */
+  overflow: hidden;
+}
+
+/* Drawer Internals */
+.drawer-header {
+  padding: 20px 30px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  display: flex; justify-content: space-between; align-items: flex-start;
+  background: #0f0f0f;
+}
+
+.drawer-scroll-area {
+  flex: 1; overflow-y: auto; padding: 30px;
+  background: linear-gradient(180deg, #0a0a0a 0%, #050505 100%);
+}
+
+.drawer-footer {
+  padding: 20px 30px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  background: #0f0f0f;
+  display: flex; gap: 15px; align-items: center;
+}
+
+/* Typography for Drawer */
+.price-display { font-family: 'Manrope', sans-serif; font-weight: 700; color: #fff; font-size: 2.5rem; letter-spacing: -1px; margin: 0; }
+.price-change { font-size: 1.1rem; font-weight: 600; padding: 4px 10px; border-radius: 4px; display: inline-block; margin-top: 5px; }
+.positive { color: #10b981; background: rgba(16, 185, 129, 0.1); }
+.negative { color: #ef4444; background: rgba(239, 68, 68, 0.1); }
+
+/* --- MOBILE RESPONSIVENESS (Bottom Sheet) --- */
+@media (max-width: 768px) {
+  .product-drawer {
+    top: auto; bottom: 0; right: 0; left: 0; /* Align to bottom */
+    width: 100%; max-width: 100%; height: 85vh; /* Take up 85% height */
+    border-left: none; border-top: 1px solid var(--gold-border);
+    border-radius: 16px 16px 0 0; /* Rounded top corners */
+  }
+}
